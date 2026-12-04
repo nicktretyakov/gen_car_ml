@@ -1,0 +1,22 @@
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL
+);
+
+CREATE TABLE vehicles (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    driver_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    lat DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+    lng DOUBLE PRECISION NOT NULL DEFAULT 0.0
+);
+
+CREATE TABLE routes (
+    id SERIAL PRIMARY KEY,
+    vehicle_id INTEGER NOT NULL REFERENCES vehicles(id) ON DELETE CASCADE,
+    waypoints TEXT NOT NULL,
+    distance DOUBLE PRECISION NOT NULL,
+    duration DOUBLE PRECISION NOT NULL
+);

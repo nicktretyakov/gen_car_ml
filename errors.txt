@@ -1,0 +1,6 @@
+   Compiling fleet_management v0.1.0 (/mnt/samsung/RUST/fleet_management)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.80s
+warning: the following packages contain code that will be rejected by a future version of Rust: argmin v0.4.7
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running `target/debug/fleet_management`
+target/debug/fleet_management: error while loading shared libraries: libpq.so.5: cannot open shared object file: No such file or directory
